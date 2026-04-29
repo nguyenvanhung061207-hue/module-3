@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Mặt Bằng</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Danh sách Mặt bằng đang cho thuê</h2>
+    <p style="color:green" th:if="${message}" th:text="${message}"></p>
+
+    <form th:action="@{/mat-bang}" method="get">
+        <label>Loại mặt bằng:</label>
+        <select name="loaiMatBang">
+            <option value="">-- Tất cả --</option>
+            <option value="Văn phòng chia sẻ">Văn phòng chia sẻ</option>
+            <option value="Văn phòng trọn gói">Văn phòng trọn gói</option>
+        </select>
+
+        <label>Tầng:</label>
+        <input type="number" name="tang" placeholder="Nhập tầng">
+
+        <label>Giá tiền:</label>
+        <input type="number" name="giaChoThue" placeholder="Nhập giá">
+
+        <button type="submit">Tìm kiếm</button>
+    </form>
+    <br>
+    
+    <a th:href="@{/mat-bang/create}"><button>Thêm mới mặt bằng</button></a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>Mã MB</th>
+            <th>Diện tích</th>
+            <th>Trạng thái</th>
+            <th>Tầng</th>
+            <th>Loại văn phòng</th>
+            <th>Giá cho thuê</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Hành động</th>
+        </tr>
+        <tr th:each="mb : ${matBangs}">
+            <td th:text="${mb.maMatBang}"></td>
+            <td th:text="${mb.dienTich}"></td>
+            <td th:text="${mb.trangThai}"></td>
+            <td th:text="${mb.tang}"></td>
+            <td th:text="${mb.loaiMatBang}"></td>
+            <td th:text="${mb.giaChoThue}"></td>
+            <td th:text="${mb.ngayBatDau}"></td>
+            <td th:text="${mb.ngayKetThuc}"></td>
+            <td>
+                <form th:action="@{/mat-bang/delete}" method="post" style="display:inline;"
+                      th:onsubmit="return confirmDelete([[${mb.maMatBang}]])">
+                    <input type="hidden" name="maMatBang" th:value="${mb.maMatBang}">
+                    <button type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        function confirmDelete(maMB) {
+            return confirm("Bạn có chắc chắn muốn xóa mặt bằng với mã số " + maMB + " không?");
+        }
+    </script>
+</body>
+</html>
